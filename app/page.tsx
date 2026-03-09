@@ -36,6 +36,63 @@ export default function DogfightGame() {
     score: 0,
   });
 
+  // Function to draw a cartoon dog pilot
+  const drawDog = (ctx: CanvasRenderingContext2D, x: number, y: number, isEnemy: boolean) => {
+    ctx.save();
+    ctx.translate(x, y);
+
+    // Dog face (tan/brown color)
+    ctx.fillStyle = isEnemy ? '#8B4513' : '#D2691E';
+    ctx.beginPath();
+    ctx.arc(0, 0, 8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Ears
+    ctx.fillStyle = isEnemy ? '#654321' : '#A0522D';
+    // Left ear
+    ctx.beginPath();
+    ctx.ellipse(-6, -6, 4, 6, -0.5, 0, Math.PI * 2);
+    ctx.fill();
+    // Right ear
+    ctx.beginPath();
+    ctx.ellipse(6, -6, 4, 6, 0.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Eyes
+    ctx.fillStyle = '#000000';
+    ctx.beginPath();
+    ctx.arc(-3, -1, 1.5, 0, Math.PI * 2);
+    ctx.arc(3, -1, 1.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Nose
+    ctx.fillStyle = '#000000';
+    ctx.beginPath();
+    ctx.arc(0, 2, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Goggles (pilot goggles)
+    ctx.strokeStyle = '#4A4A4A';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(-3, -1, 3, 0, Math.PI * 2);
+    ctx.arc(3, -1, 3, 0, Math.PI * 2);
+    ctx.stroke();
+    // Goggle strap
+    ctx.beginPath();
+    ctx.arc(0, -1, 8, 0, Math.PI);
+    ctx.stroke();
+
+    // Mouth/tongue (happy flying dog)
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(0, 3, 3, 0, Math.PI);
+    ctx.stroke();
+
+    ctx.restore();
+  };
+
   useEffect(() => {
     if (!gameStarted) return;
 
@@ -138,6 +195,10 @@ export default function DogfightGame() {
       ctx.fill();
       // Wings
       ctx.fillRect(-20, 0, 40, 5);
+      
+      // Draw friendly dog pilot in cockpit
+      drawDog(ctx, 0, 0, false);
+      
       ctx.restore();
 
       // Spawn enemies
@@ -178,6 +239,10 @@ export default function DogfightGame() {
         ctx.fill();
         // Wings
         ctx.fillRect(-20, 0, 40, 5);
+        
+        // Draw enemy dog pilot in cockpit
+        drawDog(ctx, 0, 0, true);
+        
         ctx.restore();
 
         // Remove if off screen
@@ -263,7 +328,7 @@ export default function DogfightGame() {
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-slate-900 to-slate-700 p-8">
-      <h1 className="mb-4 text-5xl font-bold text-white">Aerial Dogfight</h1>
+      <h1 className="mb-4 text-5xl font-bold text-white">🐕 Aerial Dogfight 🐕</h1>
       
       {!gameStarted && !gameOver && (
         <div className="mb-4 text-center">
@@ -271,7 +336,7 @@ export default function DogfightGame() {
             <h2 className="mb-4 text-2xl font-semibold">How to Play</h2>
             <p className="mb-2">🎮 Move: Arrow Keys or WASD</p>
             <p className="mb-2">🔫 Shoot: Spacebar</p>
-            <p className="mb-2">🎯 Destroy enemy planes to score points</p>
+            <p className="mb-2">🎯 Destroy enemy planes (piloted by enemy dogs!)</p>
             <p>❤️ Avoid enemy bullets!</p>
           </div>
           <button
